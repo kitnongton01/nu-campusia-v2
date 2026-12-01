@@ -470,6 +470,7 @@ export const CampusMapArt: React.FC<{ className?: string }> = React.memo(({ clas
     viewBox="0 0 4000 2800"
     className={className}
     preserveAspectRatio="xMidYMid slice"
+    shapeRendering="optimizeSpeed"
     role="img"
     aria-label="แผนที่มหาวิทยาลัยนเรศวร 2.5D"
   >

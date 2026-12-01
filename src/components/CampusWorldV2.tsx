@@ -13,7 +13,6 @@ import {
   VolumeX,
   X,
 } from 'lucide-react';
-import { motion } from 'motion/react';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AVATAR_SPRITES,
@@ -120,6 +119,7 @@ export const CampusWorldV2: React.FC<CampusWorldV2Props> = ({
   const selfNodeRef = useRef<HTMLDivElement | null>(null);
   const selfSpriteRef = useRef<HTMLDivElement | null>(null);
   const hearingRingRef = useRef<HTMLDivElement | null>(null);
+  const joyKnobRef = useRef<HTMLDivElement | null>(null);
 
   const [viewport, setViewport] = useState({ w: 410, h: 780 });
   const [liveSelfPos, setLiveSelfPos] = useState({ x: currentUser.x, y: currentUser.y });
@@ -131,7 +131,6 @@ export const CampusWorldV2: React.FC<CampusWorldV2Props> = ({
   const [zoom, setZoom] = useState(1);
   const [quickWhisper, setQuickWhisper] = useState('');
   const [lineUnlockedId, setLineUnlockedId] = useState<string | null>(null);
-  const [joyKnob, setJoyKnob] = useState({ x: 0, y: 0 });
   const [sfxMuted, setSfxMuted] = useState(false);
   const [particles, setParticles] = useState<Particle[]>([]);
 
@@ -200,16 +199,14 @@ export const CampusWorldV2: React.FC<CampusWorldV2Props> = ({
   const applyCameraAndSelf = useCallback(
     (px: number, py: number, bob: number, dt = 0.016, vx = 0, vy = 0) => {
       if (selfNodeRef.current) {
-        selfNodeRef.current.style.left = `${px}px`;
-        selfNodeRef.current.style.top = `${py}px`;
+        selfNodeRef.current.style.transform = `translate3d(${px - 72}px, ${py - 102}px, 0)`;
         selfNodeRef.current.style.zIndex = String(Math.round(py) + 25);
       }
       if (selfSpriteRef.current) {
-        selfSpriteRef.current.style.transform = `translateY(${bob}px)`;
+        selfSpriteRef.current.style.transform = `translate3d(0, ${bob}px, 0)`;
       }
       if (hearingRingRef.current) {
-        hearingRingRef.current.style.left = `${px}px`;
-        hearingRingRef.current.style.top = `${py}px`;
+        hearingRingRef.current.style.transform = `translate3d(${px - PROXIMITY_CLEAR_RADIUS}px, ${py - PROXIMITY_CLEAR_RADIUS}px, 0)`;
       }
 
       // Smoothly ease look-ahead offset so direction flips never whip
@@ -383,7 +380,7 @@ export const CampusWorldV2: React.FC<CampusWorldV2Props> = ({
           lastUiUpdateRef.current = now;
           setLiveSelfPos({ x: Math.round(nx), y: Math.round(ny) });
         }
-        if (now - lastSyncRef.current > 95) {
+        if (now - lastSyncRef.current > 220) {
           lastSyncRef.current = now;
           onSyncSelfPosition(Math.round(nx), Math.round(ny), facingRef.current);
         }
@@ -482,7 +479,9 @@ export const CampusWorldV2: React.FC<CampusWorldV2Props> = ({
     const ang = Math.atan2(dy, dx);
     const kx = Math.cos(ang) * clamped;
     const ky = Math.sin(ang) * clamped;
-    setJoyKnob({ x: kx, y: ky });
+    if (joyKnobRef.current) {
+      joyKnobRef.current.style.transform = `translate3d(${kx}px, ${ky}px, 0)`;
+    }
     joyVecRef.current = { dx: kx / maxR, dy: ky / maxR };
     if (dist > 4) {
       targetRef.current = null;
@@ -492,7 +491,9 @@ export const CampusWorldV2: React.FC<CampusWorldV2Props> = ({
   };
   const handleJoyUp = () => {
     joyOriginRef.current = null;
-    setJoyKnob({ x: 0, y: 0 });
+    if (joyKnobRef.current) {
+      joyKnobRef.current.style.transform = 'translate3d(0px, 0px, 0)';
+    }
     joyVecRef.current = { dx: 0, dy: 0 };
   };
 
@@ -507,20 +508,23 @@ export const CampusWorldV2: React.FC<CampusWorldV2Props> = ({
         style={{ width: worldW, height: worldH, transformOrigin: '0 0' }}
         className="absolute left-0 top-0 cursor-pointer will-change-transform"
       >
-        {mapArt}
+        <div style={{ width: worldW, height: worldH, transform: 'translateZ(0)', contain: 'layout style paint' }} className="pointer-events-none absolute left-0 top-0">
+          {mapArt}
+        </div>
 
         {/* Proximity Hearing Circle around Current User */}
         <div
           ref={hearingRingRef}
           style={{
-            left: liveSelfPos.x,
-            top: liveSelfPos.y,
+            left: 0,
+            top: 0,
             width: PROXIMITY_CLEAR_RADIUS * 2,
             height: PROXIMITY_CLEAR_RADIUS * 2,
+            transform: `translate3d(${liveSelfPos.x - PROXIMITY_CLEAR_RADIUS}px, ${liveSelfPos.y - PROXIMITY_CLEAR_RADIUS}px, 0)`,
           }}
-          className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-dashed transition-colors duration-300 ${
+          className={`pointer-events-none absolute rounded-full border-2 border-dashed will-change-transform transition-colors duration-300 ${
             micOn
-              ? 'animate-pulse-ring border-[#22C55E]/70 bg-[#22C55E]/8'
+              ? 'border-[#22C55E]/70 bg-[#22C55E]/8'
               : 'border-[#EA580C]/25 bg-transparent'
           }`}
         />
@@ -659,21 +663,27 @@ export const CampusWorldV2: React.FC<CampusWorldV2Props> = ({
                 if (u.role === 'npc') onOpenNpcGuide();
                 else onSelectUser(u);
               }}
-              style={{
-                left: u.x,
-                top: u.y,
-                zIndex: Math.round(u.y) + (isSelf ? 25 : 0),
-                opacity: canSeeAvatar ? 1 : 0.14,
-              }}
-              className={`absolute flex w-[144px] -translate-x-1/2 -translate-y-[102px] flex-col items-center ${
-                isSelf ? '' : 'transition-all duration-200'
+              style={
+                isSelf
+                  ? {
+                      left: 0,
+                      top: 0,
+                      transform: `translate3d(${posRef.current.x - 72}px, ${posRef.current.y - 102}px, 0)`,
+                      zIndex: Math.round(posRef.current.y) + 25,
+                      opacity: 1,
+                    }
+                  : {
+                      left: u.x,
+                      top: u.y,
+                      zIndex: Math.round(u.y),
+                      opacity: canSeeAvatar ? 1 : 0.14,
+                    }
+              }
+              className={`absolute flex w-[144px] flex-col items-center ${
+                isSelf ? 'will-change-transform' : '-translate-x-1/2 -translate-y-[102px] transition-opacity duration-200'
               }`}
             >
-              <motion.div
-                whileTap={{ scale: 0.92 }}
-                transition={{ type: 'spring', stiffness: 500, damping: 14 }}
-                className="flex w-full flex-col items-center"
-              >
+              <div className="flex w-full flex-col items-center active:scale-95 transition-transform">
               {/* Trait Chemistry Spark when walking close! */}
               {!isSelf && inClearProximity && matchedTraits.length > 0 && (
                 <div className="animate-sparkle mb-1 rounded-full border border-[#D97706] bg-[#FEF3C7] px-2 py-0.5 text-[10px] font-extrabold text-[#92400E] shadow-xs">
@@ -756,7 +766,7 @@ export const CampusWorldV2: React.FC<CampusWorldV2Props> = ({
                 )}
                 <span className="truncate">{u.name}</span>
               </div>
-              </motion.div>
+              </div>
             </div>
           );
         })}
@@ -1005,11 +1015,12 @@ export const CampusWorldV2: React.FC<CampusWorldV2Props> = ({
           className="glass-soft relative flex h-[84px] w-[84px] touch-none items-center justify-center rounded-full"
         >
           <div
-            style={{ transform: `translate(${joyKnob.x}px, ${joyKnob.y}px)` }}
-            className="h-9 w-9 rounded-full border-2 border-white bg-gradient-to-b from-[#FF7B33] to-[#EA580C] shadow-[0_6px_12px_-4px_rgba(234,88,12,0.6)]"
+            ref={joyKnobRef}
+            style={{ transform: 'translate3d(0px, 0px, 0)' }}
+            className="h-9 w-9 will-change-transform rounded-full border-2 border-white bg-gradient-to-b from-[#FF7B33] to-[#EA580C] shadow-[0_6px_12px_-4px_rgba(234,88,12,0.6)]"
           />
         </div>
-        <span className="mt-1.5 rounded-full bg-white/85 px-2 py-0.5 text-[9px] font-bold text-[#6E6257] backdrop-blur-sm">
+        <span className="mt-1.5 rounded-full bg-white/90 px-2 py-0.5 text-[9px] font-bold text-[#6E6257]">
           จอย / WASD
         </span>
       </div>
