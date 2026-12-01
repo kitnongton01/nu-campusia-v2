@@ -914,7 +914,7 @@ export default function App() {
           </button>
           <button
             type="button"
-            aria-label="เชิญเพื่อน/กรรมการด้วย QR"
+            aria-label="เชิญเพื่อนด้วย QR"
             onClick={() => setShowInvite(true)}
             className="btn-primary flex h-8 w-8 items-center justify-center rounded-full"
           >

@@ -15,30 +15,13 @@ export const OnboardingV2: React.FC<{
   onJoin: (player: AvatarUser) => void;
   savedUser?: AvatarUser | null;
 }> = ({ onJoin, savedUser }) => {
-  const [role, setRole] = useState<UserRole>('judge');
-  const [name, setName] = useState('กรรมการ VIP');
-  const [sprite, setSprite] = useState<SpriteKey>('judge_vip');
+  const role: UserRole = 'student';
+  const [name, setName] = useState('นิสิต มน.');
+  const [sprite, setSprite] = useState<SpriteKey>('girl_uniform');
   const [faculty, setFaculty] = useState<string>(NU_FACULTIES[0]);
   const [year, setYear] = useState<string>('ปี 2');
   const [traits, setTraits] = useState<string[]>(['สายคาเฟ่', 'บอร์ดเกม']);
   const [moodle, setMoodle] = useState<MoodleId>('happy');
-
-  const applyPreset = (r: UserRole) => {
-    setRole(r);
-    if (r === 'judge') {
-      setName('กรรมการ VIP');
-      setSprite('judge_vip');
-      setTraits(['สายคาเฟ่', 'บอร์ดเกม']);
-    } else if (r === 'advisor') {
-      setName('อ.ที่ปรึกษา มน.');
-      setSprite('advisor');
-      setTraits(['สายโค้ด/เทค', 'สายคาเฟ่']);
-    } else {
-      setName('นิสิต มน.');
-      setSprite('girl_uniform');
-      setTraits(['บอร์ดเกม', 'ทาสแมว มน.']);
-    }
-  };
 
   const toggleTrait = (label: string) => {
     setTraits((prev) => {
@@ -53,12 +36,7 @@ export const OnboardingV2: React.FC<{
       id: `v2-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       name: name.trim() || 'ชาว มน.',
       role,
-      faculty:
-        role === 'judge'
-          ? 'กรรมการตัดสิน NU Hackathon'
-          : role === 'advisor'
-          ? `อาจารย์ • ${faculty}`
-          : `นิสิต ${faculty} • ${year}`,
+      faculty: `นิสิต ${faculty} • ${year}`,
       traits,
       moodle,
       lineId: `nu_${Math.random().toString(36).slice(2, 7)}`,
@@ -66,7 +44,7 @@ export const OnboardingV2: React.FC<{
       facing: 'right',
       x: 1950 + Math.floor(Math.random() * 160),
       y: 1270 + Math.floor(Math.random() * 70),
-      chatBubble: role === 'judge' ? 'สวัสดีครับ แวะมาเดินชมโลก 2.5D!' : 'สวัสดีทุกคน ทักได้นะ!',
+      chatBubble: 'สวัสดีทุกคน ทักได้นะ!',
       sprite,
     });
   };
@@ -113,31 +91,7 @@ export const OnboardingV2: React.FC<{
           เลือกจุดเด่นติดตัว (Traits) + คณะของคุณ แล้วเดินส่องห้องได้เลย
         </p>
 
-        {/* Step 1: 1-Tap Role Preset */}
-        <div className="mb-3 grid grid-cols-3 gap-1.5 rounded-2xl bg-[#F6F1E9] p-1">
-          {(
-            [
-              ['judge', '🏆 กรรมการ'],
-              ['student', '🎓 นิสิต'],
-              ['advisor', '👩‍🏫 อาจารย์'],
-            ] as [UserRole, string][]
-          ).map(([r, label]) => (
-            <button
-              key={r}
-              type="button"
-              onClick={() => applyPreset(r)}
-              className={`rounded-xl py-2 text-xs font-bold transition-all duration-150 ${
-                role === r
-                  ? 'bg-white text-[#EA580C] shadow-sm'
-                  : 'text-[#6E6257] hover:bg-white/60'
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-
-        {/* Step 2: Avatar & Name */}
+        {/* Step 1: Avatar & Name */}
         <div className="mb-3 flex gap-2 overflow-x-auto pb-1">
           {SPRITE_OPTIONS.map((opt) => (
             <button

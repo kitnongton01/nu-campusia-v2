@@ -641,7 +641,7 @@ export const InviteModalV2: React.FC<{
 }> = ({ visible, syncMode, liveCount, onClose }) => {
   if (!visible) return null;
   return (
-    <Sheet title="🏆 เชิญกรรมการเข้าเล่นสด (Multiplayer)" onClose={onClose}>
+    <Sheet title="🎮 เชิญเพื่อนเข้าเล่นสด (Multiplayer)" onClose={onClose}>
       <div className="rounded-2xl bg-[#E7F8EE] p-3 text-xs font-bold text-[#15803D]">
         {syncMode === 'ws-live'
           ? '🟢 WebSocket Multiplayer Live'

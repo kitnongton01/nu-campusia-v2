@@ -24,8 +24,6 @@ export const SPRITE_OPTIONS: { key: SpriteKey; label: string }[] = [
   { key: 'boy_uniform', label: 'นิสิตชาย' },
   { key: 'eng_shop', label: 'เสื้อช็อป' },
   { key: 'hoodie', label: 'ฮู้ดพาสเทล' },
-  { key: 'advisor', label: 'อาจารย์' },
-  { key: 'judge_vip', label: 'กรรมการ VIP' },
 ];
 
 // Character Traits (Project Zomboid-inspired cozy personality traits!)
