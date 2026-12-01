@@ -1,0 +1,295 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Warm Cozy Pro — design tokens */
+    --ink: #241c15;
+    --ink-soft: #6e6257;
+    --ink-faint: #a2948a;
+    --cream: #f7f1e8;
+    --primary: #ea580c;
+    --primary-deep: #c2410c;
+    --primary-tint: #fff1e6;
+    --green: #16a34a;
+    --green-tint: #e7f8ee;
+    --blue: #0284c7;
+    --blue-tint: #e3f3fd;
+    --gold: #f59e0b;
+    --gold-tint: #fef3c7;
+    --violet: #7c3aed;
+    --violet-tint: #f3e8ff;
+  }
+
+  body {
+    font-family: 'Prompt', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* ——— LINE PLAY cute: sticker glass surfaces ——— */
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px) saturate(1.2);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+    border: 2px solid #ffffff;
+    box-shadow:
+      0 18px 38px -18px rgba(234, 88, 12, 0.38),
+      0 4px 0 rgba(255, 255, 255, 0.85) inset;
+  }
+
+  .glass-soft {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px) saturate(1.15);
+    -webkit-backdrop-filter: blur(10px) saturate(1.15);
+    border: 2px solid #ffffff;
+    box-shadow:
+      0 10px 24px -14px rgba(234, 88, 12, 0.3),
+      0 2px 0 rgba(255, 255, 255, 0.85) inset;
+  }
+
+  /* ——— ปุ่ม gloss แบบ LINE PLAY: gradient เงาวาว + ขอบขาวหนา ——— */
+  .btn-primary {
+    font-family: 'Mali', 'Prompt', system-ui, sans-serif;
+    font-weight: 700;
+    background: linear-gradient(180deg, #ff8a3d 0%, #f4650f 55%, #ea580c 100%);
+    border: 2.5px solid #ffffff;
+    color: #fff;
+    box-shadow:
+      0 10px 20px -8px rgba(234, 88, 12, 0.6),
+      inset 0 2px 0 rgba(255, 255, 255, 0.55);
+    transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+  }
+  .btn-primary:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
+  .btn-primary:active {
+    transform: scale(0.96);
+    filter: brightness(0.97);
+    box-shadow:
+      0 5px 12px -6px rgba(234, 88, 12, 0.55),
+      inset 0 2px 0 rgba(255, 255, 255, 0.4);
+  }
+
+  .btn-ghost {
+    font-family: 'Mali', 'Prompt', system-ui, sans-serif;
+    font-weight: 700;
+    background: #f6f1e9;
+    border: 2px solid #ffffff;
+    color: #5c5048;
+    box-shadow: 0 6px 14px -10px rgba(36, 28, 21, 0.4);
+    transition: background 0.16s ease, transform 0.16s ease;
+  }
+  .btn-ghost:hover {
+    background: #efe7da;
+  }
+  .btn-ghost:active {
+    transform: scale(0.96);
+  }
+
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #3e352c;
+    border: 1.5px solid #ffffff;
+    box-shadow: 0 4px 10px -6px rgba(36, 28, 21, 0.35);
+    transition: background 0.16s ease, transform 0.16s ease;
+  }
+  .icon-btn:hover {
+    background: #f7f1e8;
+    transform: scale(1.06);
+  }
+  .icon-btn:active {
+    transform: scale(0.94);
+  }
+
+  /* ——— Form fields ——— */
+  .field {
+    width: 100%;
+    border-radius: 9999px;
+    background: #f6f1e9;
+    padding: 0.55rem 1rem;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #241c15;
+    outline: none;
+    border: 2px solid transparent;
+    transition: border-color 0.16s ease, background 0.16s ease;
+  }
+  .field::placeholder {
+    color: #a2948a;
+    font-weight: 500;
+  }
+  .field:focus {
+    border-color: #ea580c;
+    background: #fff;
+  }
+
+  .field-square {
+    border-radius: 16px;
+  }
+
+  /* ——— ฟอนต์น่ารักสำหรับหัวข้อ/ป้าย (LINE PLAY vibe) ——— */
+  .font-cute {
+    font-family: 'Mali', 'Prompt', system-ui, sans-serif;
+    font-weight: 700;
+  }
+}
+
+/* ——— หางบับเบิลแบบการ์ตูน (solid colors เท่านั้น — อย่าใช้กับ gradient) ——— */
+.bubble-tail-l {
+  position: relative;
+}
+.bubble-tail-l::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  bottom: 9px;
+  width: 11px;
+  height: 11px;
+  background: inherit;
+  border-left: 1.5px solid rgba(36, 28, 21, 0.08);
+  border-bottom: 1.5px solid rgba(36, 28, 21, 0.08);
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+.bubble-tail-r {
+  position: relative;
+}
+.bubble-tail-r::before {
+  content: '';
+  position: absolute;
+  right: -5px;
+  bottom: 9px;
+  width: 11px;
+  height: 11px;
+  background: #ea580c;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+.bubble-tail-center {
+  position: relative;
+}
+.bubble-tail-center::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 11px;
+  height: 11px;
+  background: inherit;
+  border-radius: 2px;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* ——— Entrance animations ——— */
+@keyframes sheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.sheet-enter {
+  animation: sheetIn 0.28s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+.toast-enter {
+  animation: toastIn 0.3s ease-out both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-up {
+  animation: fadeUp 0.4s ease-out both;
+}
+
+/* ——— World/game animations ——— */
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.032);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.06);
+    opacity: 0.15;
+  }
+  100% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+}
+
+@keyframes sparkleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-breathe {
+  animation: breathe 2.2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.6s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparkleFloat 2s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.2s ease-in-out infinite;
+}
