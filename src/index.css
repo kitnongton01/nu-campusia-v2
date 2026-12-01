@@ -47,6 +47,16 @@
       0 2px 0 rgba(255, 255, 255, 0.85) inset;
   }
 
+  /* Mobile GPU optimization: skip expensive backdrop-filter blur on touch screens */
+  @media (hover: none) and (pointer: coarse) {
+    .glass,
+    .glass-soft {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+  }
+
   /* ——— ปุ่ม gloss แบบ LINE PLAY: gradient เงาวาว + ขอบขาวหนา ——— */
   .btn-primary {
     font-family: 'Mali', 'Prompt', system-ui, sans-serif;

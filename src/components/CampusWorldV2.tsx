@@ -378,8 +378,8 @@ export const CampusWorldV2: React.FC<CampusWorldV2Props> = ({
         const bob = -Math.abs(Math.sin(now / 95)) * 7;
         applyCameraAndSelf(nx, ny, bob, dt, vx, vy);
 
-        // Update Window-Peek radial cutout & Proximity bubbles smoothly (~18fps UI state)
-        if (now - lastUiUpdateRef.current > 55) {
+        // Update Window-Peek radial cutout & Proximity bubbles smoothly (~10fps UI state; camera stays 60fps)
+        if (now - lastUiUpdateRef.current > 100) {
           lastUiUpdateRef.current = now;
           setLiveSelfPos({ x: Math.round(nx), y: Math.round(ny) });
         }
@@ -726,7 +726,7 @@ export const CampusWorldV2: React.FC<CampusWorldV2Props> = ({
                   alt={u.name}
                   draggable={false}
                   style={{ transform: facing === 'left' ? 'scaleX(-1)' : undefined }}
-                  className="animate-breathe h-[98px] w-[72px] object-contain drop-shadow"
+                  className="animate-breathe h-[98px] w-[72px] object-contain"
                 />
               </div>
 
@@ -790,7 +790,7 @@ export const CampusWorldV2: React.FC<CampusWorldV2Props> = ({
                 zIndex: 820,
                 ...maskStyle,
               }}
-              className="pointer-events-none absolute flex flex-col items-center justify-center rounded-[20px] bg-[#231D19]/38 backdrop-blur-[1.5px] transition-opacity duration-400"
+              className="pointer-events-none absolute flex flex-col items-center justify-center rounded-[20px] bg-[#231D19]/44 transition-opacity duration-300"
             >
               <div
                 style={{ borderColor: r.accent }}

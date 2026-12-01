@@ -465,7 +465,7 @@ const BuildingArt: React.FC<{ r: RoomZone }> = ({ r }) => {
   );
 };
 
-export const CampusMapArt: React.FC<{ className?: string }> = ({ className }) => (
+export const CampusMapArt: React.FC<{ className?: string }> = React.memo(({ className }) => (
   <svg
     viewBox="0 0 4000 2800"
     className={className}
@@ -585,4 +585,4 @@ export const CampusMapArt: React.FC<{ className?: string }> = ({ className }) =>
       />
     ))}
   </svg>
-);
+));
